@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tadashi Wear</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Tadashi Wear</div>
+    <nav class="nav">
+      <button class="nav-btn" data-cat="all">Início</button>
+      <button class="nav-btn" data-cat="female">Feminino</button>
+      <button class="nav-btn" data-cat="male">Masculino</button>
+    </nav>
+    <div class="actions">
+      <div class="points">Pontos: <span id="points">0</span></div>
+
+      <button id="loginBtn" class="action-btn avatar-btn" title="Entrar / Cadastrar">
+        <svg id="anonIcon" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0b5bd6"/><stop offset="1" stop-color="#051428"/></linearGradient></defs>
+          <circle cx="32" cy="20" r="12" fill="url(#g)"/>
+          <rect x="14" y="36" width="36" height="18" rx="9" fill="#071026"/>
+          <path d="M20 40c6-6 24-6 30 0" fill="none" stroke="#0b5bd6" stroke-linecap="round"/>
+        </svg>
+        <span id="avatarName" class="avatar-name">Convidado</span>
+      </button>
+
+      <button id="cartBtn" class="action-btn cart-btn" title="Carrinho">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M7 4h-2l-1 2v1h2l3.6 7.59-1.35 2.45A1 1 0 0 0 9.1 18h8.45v-2H9.42l.6-1.09L18 6H7V4z" fill="#eaf3ff"/>
+          <circle cx="10" cy="20" r="1.6" fill="#0b5bd6"/>
+          <circle cx="17" cy="20" r="1.6" fill="#0b5bd6"/>
+        </svg>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Tadashi wear — Loja gamificada</h1>
+      <p>Ganhe pontos comprando. Troque por descontos futuramente.</p>
+    </section>
+
+    <section id="products" class="products"></section>
+  </main>
+
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Carrinho</h2>
+      <div id="cartList"></div>
+      <div class="cart-summary">
+        <div>Total: R$ <span id="cartTotal">0.00</span></div>
+        <button id="checkoutBtn" class="primary">Finalizar Compra</button>
+        <button id="closeCart" class="secondary">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Entrar / Cadastrar</h2>
+      <div class="auth-forms">
+        <div class="char-visual">
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+            <defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#0b5bd6"/><stop offset="1" stop-color="#051428"/></linearGradient></defs>
+            <circle cx="60" cy="36" r="24" fill="url(#ag)"/>
+            <rect x="24" y="64" width="72" height="36" rx="10" fill="#071026"/>
+            <path d="M40 74c8-6 40-6 56 0" stroke="#0b5bd6" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="char-hint"></div>
+        </div>
+        <div class="form">
+          <input id="authEmail" type="email" placeholder="email" />
+          <input id="authPassword" type="password" placeholder="senha" />
+          <div class="auth-actions">
+            <button id="loginSubmit" class="primary">Entrar</button>
+            <button id="registerSubmit" class="secondary">Cadastrar</button>
+          </div>
+        </div>
+      </div>
+      <button id="closeAuth" class="secondary">Fechar</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>© Tadashi Wear</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
